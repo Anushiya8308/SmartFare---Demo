@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartFare | Bus Ticketing System</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+        <div class="logo">🚌 SmartFare</div>
+        <div class="header-text">Intelligent Bus Ticketing System</div>
+    </header>
+
+    <main class="container">
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome">
+            <div>
+                <h1>Welcome to SmartFare</h1>
+                <p>Simple, smart and convenient bus ticket booking.</p>
+            </div>
+            <div class="bus-icon">🚌</div>
+        </section>
+
+        <!-- NAVIGATION -->
+        <nav class="navigation">
+            <button class="nav-btn active" data-page="booking">
+                Book Ticket
+            </button>
+
+            <button class="nav-btn" data-page="search">
+                Search Ticket
+            </button>
+
+            <button class="nav-btn" data-page="collection">
+                Daily Collection
+            </button>
+        </nav>
+
+        <!-- BOOKING PAGE -->
+        <section id="booking" class="page active">
+
+            <div class="card">
+
+                <h2>Book Your Bus Ticket</h2>
+                <p class="subtitle">
+                    Enter your journey details below.
+                </p>
+
+                <form id="bookingForm">
+
+                    <!-- BOARDING POINT -->
+                    <div class="form-group">
+                        <label for="from">Boarding Point (From)</label>
+
+                        <select id="from" required>
+                            <option value="">Select Boarding Point</option>
+                            <option value="0">Coimbatore</option>
+                            <option value="1">Singanallur</option>
+                            <option value="2">Peelamedu</option>
+                            <option value="3">Hope College</option>
+                            <option value="4">Airport</option>
+                            <option value="5">Sulur</option>
+                        </select>
+                    </div>
+
+                    <!-- DESTINATION -->
+                    <div class="form-group">
+                        <label for="to">Destination (To)</label>
+
+                        <select id="to" required>
+                            <option value="">Select Destination</option>
+                            <option value="0">Coimbatore</option>
+                            <option value="1">Singanallur</option>
+                            <option value="2">Peelamedu</option>
+                            <option value="3">Hope College</option>
+                            <option value="4">Airport</option>
+                            <option value="5">Sulur</option>
+                        </select>
+                    </div>
+
+                    <!-- PASSENGERS -->
+                    <div class="form-group">
+                        <label for="passengers">
+                            Number of Passengers
+                        </label>
+
+                        <input
+                            type="number"
+                            id="passengers"
+                            min="1"
+                            max="100"
+                            placeholder="Enter passenger count"
+                            required
+                        >
+                    </div>
+
+                    <!-- FARE DETAILS -->
+                    <div class="fare-box">
+
+                        <div>
+                            <span>Fare Per Person</span>
+                            <strong id="fare">₹0.00</strong>
+                        </div>
+
+                        <div>
+                            <span>Total Fare</span>
+                            <strong id="totalFare">₹0.00</strong>
+                        </div>
+
+                    </div>
+
+                    <!-- PAYMENT OPTIONS -->
+                    <div class="form-group payment-section">
+
+                        <label>Select Payment Method</label>
+
+                        <div class="payment-options">
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="GPay"
+                                    required
+                                >
+                                Google Pay
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="PhonePe"
+                                >
+                                PhonePe
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Paytm"
+                                >
+                                Paytm
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="QR Payment"
+                                >
+                                QR Code Payment
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="paymentMethod"
+                                    value="Cash to Conductor"
+                                >
+                                Cash - Pay to Conductor
+                            </label>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PAYMENT DETAILS -->
+                    <div
+                        id="paymentDetails"
+                        class="payment-details hidden">
+                    </div>
+
+                    <!-- BOOK BUTTON -->
+                    <button type="submit" class="primary-btn">
+                        Book Ticket
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- BOOKING RESULT -->
+            <div id="ticketResult" class="card result hidden"></div>
+
+        </section>
+
+        <!-- SEARCH TICKET PAGE -->
+        <section id="search" class="page">
+
+            <div class="card">
+
+                <h2>Search Previous Ticket</h2>
+
+                <p class="subtitle">
+                    Enter your ticket ID to find a booking.
+                </p>
+
+                <div class="form-group">
+
+                    <label for="searchID">Ticket ID</label>
+
+                    <input
+                        type="number"
+                        id="searchID"
+                        placeholder="Example: 1001"
+                    >
+
+                </div>
+
+                <button class="primary-btn" id="searchBtn">
+                    Search Ticket
+                </button>
+
+                <div id="searchResult"></div>
+
+            </div>
+
+        </section>
+
+        <!-- DAILY COLLECTION PAGE -->
+        <section id="collection" class="page">
+
+            <div class="card">
+
+                <h2>Daily Collection Report</h2>
+
+                <p class="subtitle">
+                    Today's booking summary.
+                </p>
+
+                <!-- COLLECTION STATISTICS -->
+                <div class="stats">
+
+                    <div class="stat-box">
+                        <span>Total Tickets</span>
+                        <h2 id="totalTickets">0</h2>
+                    </div>
+
+                    <div class="stat-box">
+                        <span>Total Passengers</span>
+                        <h2 id="totalPassengers">0</h2>
+                    </div>
+
+                    <div class="stat-box">
+                        <span>Total Collection</span>
+                        <h2 id="totalCollection">₹0.00</h2>
+                    </div>
+
+                </div>
+
+                <h3>Today's Bookings</h3>
+
+                <!-- BOOKING TABLE -->
+                <div class="table-wrapper">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Ticket ID</th>
+                                <th>Route</th>
+                                <th>Passengers</th>
+                                <th>Fare</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="bookingTable">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            © 2026 SmartFare | Intelligent Bus Ticketing System
+        </p>
+    </footer>
+
+    <!-- QR CODE LIBRARY -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- JAVASCRIPT FILE -->
+    <script src="script.js"></script>
+
+    <!-- DROPDOWN FALLBACK -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const stops = [
+                "Coimbatore",
+                "Singanallur",
+                "Peelamedu",
+                "Hope College",
+                "Airport",
+                "Sulur"
+            ];
+
+            const from = document.getElementById("from");
+            const to = document.getElementById("to");
+
+            // Add stops only if JavaScript has not loaded them
+            if (from && to && from.options.length <= 1) {
+
+                stops.forEach(function (stop, index) {
+
+                    const option1 = document.createElement("option");
+                    option1.value = index;
+                    option1.textContent = stop;
+
+                    const option2 = document.createElement("option");
+                    option2.value = index;
+                    option2.textContent = stop;
+
+                    from.appendChild(option1);
+                    to.appendChild(option2);
+
+                });
+
+            }
+
+        });
+    </script>
+
+</body>
+</html>
